@@ -1,0 +1,18 @@
+{
+  "name": "pi-handoff-at-limit",
+  "version": "1.0.0",
+  "description": "Pi extension: when the context window is nearly full, the agent writes HANDOFF.md for the next agent and stops.",
+  "keywords": ["pi-package", "pi-extension", "handoff", "context"],
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/khromov/pi-handoff-at-limit.git"
+  },
+  "pi": {
+    "extensions": ["./extensions/handoff-at-limit.ts"]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
+  }
+}
