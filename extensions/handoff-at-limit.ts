@@ -2,7 +2,7 @@
  * handoff-at-limit: when the context window gets nearly full, tell the agent to
  * write HANDOFF.md for the next agent, then make it stop.
  *
- *   PI_HANDOFF_AT   percent of the context window that triggers it (default 80)
+ *   PI_HANDOFF_AT   percent of the context window that triggers it (default 95)
  *   PI_HANDOFF_FILE file name to write (default HANDOFF.md, in the cwd)
  *
  * Phases:
@@ -15,7 +15,7 @@
  */
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 
-const WARN_AT = Number(process.env.PI_HANDOFF_AT ?? 80);
+const WARN_AT = Number(process.env.PI_HANDOFF_AT ?? 95);
 const FILE = process.env.PI_HANDOFF_FILE ?? "HANDOFF.md";
 
 const isHandoffPath = (p: unknown) => typeof p === "string" && p.split(/[\\/]/).pop() === FILE;
